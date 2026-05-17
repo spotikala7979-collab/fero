@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Whale - {{ app_name }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Order Flow Monitor</p>
+    <h1>Whale Tracker</h1>
+    <p class="muted">Sweep ve liquidation etkilerini canlı izler.</p>
+  </div>
+  <div class="hero-actions">
+    <button id="pauseButton" class="button ghost" type="button">Duraklat</button>
+  </div>
+</section>
+
+<section class="metrics">
+  <article class="card"><span>Status</span><strong id="w-status">...</strong><small id="whaleError"></small></article>
+  <article class="card"><span>BTC Move</span><strong id="btcMove">0%</strong><small>Local buffer</small></article>
+  <article class="card"><span>View</span><strong>Web</strong><small>Streamlit yok</small></article>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Whale Events</h2>
+      <p class="muted">Streak mantığı aynı yöndeki yakın eventleri tek satırda birleştirir.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th><th>Symbol</th><th>Side</th><th>Hits</th><th>Impact</th><th>Volume</th><th>Type</th>
+        </tr>
+      </thead>
+      <tbody id="whaleBody"></tbody>
+    </table>
+  </div>
+  <div class="empty" id="whaleEmpty">Whale sinyali bekleniyor...</div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/js/whale.js"></script>{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Fero Radar{% endblock %}
+{% block content %}
+
+<!-- Stats Row -->
+<div class="stats-row">
+  <div class="sbox"><div class="sl">1h Toplam Liq</div><div class="sv" id="liqTotalCard">--</div><div class="ss">Total tasfiye</div></div>
+  <div class="sbox"><div class="sl">Long Liq</div><div class="sv green" id="liqLongCard">--</div><div class="ss">Long tasfiye</div></div>
+  <div class="sbox"><div class="sl">Short Liq</div><div class="sv red" id="liqShortCard">--</div><div class="ss">Short tasfiye</div></div>
+  <div class="sbox"><div class="sl">BTC 5dk</div><div class="sv" id="btcCard5m">--</div><div class="ss" id="btcPrice">BTCUSDT</div></div>
+  <div class="sbox"><div class="sl">BTC 15dk</div><div class="sv" id="btcCard15m">--</div><div class="ss">15 dakika</div></div>
+</div>
+
+<!-- Main Grid -->
+<div class="main-grid">
+
+  <!-- Top 5 -->
+  <div class="panel">
+    <div class="ph">
+      <h3>Top 5</h3>
+      <span class="pill">1h</span>
+    </div>
+    <div id="topActivity" style="display:flex;flex-direction:column;gap:6px;">
+      <div class="empty-state" style="padding:10px 0;">Bekleniyor…</div>
+    </div>
+  </div>
+
+  <!-- Milk Coin -->
+  <div class="panel">
+    <div class="milk-header">
+      <div class="milk-title">🥛 Milk<span class="milk-badge">İLK YEŞİL</span></div>
+      <div class="milk-controls">
+        <select id="milkBipCount" class="bip-select">
+          <option value="1">1×</option>
+          <option value="2" selected>2×</option>
+          <option value="3">3×</option>
+          <option value="4">4×</option>
+          <option value="5">5×</option>
+        </select>
+        <button id="milkMuteBtn" class="btn ghost" type="button">🔊</button>
+        <button id="clearMilkBtn" class="btn ghost danger" type="button">✕</button>
+      </div>
+    </div>
+    <div class="milk-scroll" id="milkCoinList">
+      <div class="mk-empty">Bekleniyor…</div>
+    </div>
+  </div>
+
+  <!-- Signals -->
+  <div class="sig-panel">
+    <div class="sig-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <h3>Live Signals</h3>
+        <button id="pauseButton" class="btn ghost" type="button">⏸ Duraklat</button>
+      </div>
+      <input id="filter" class="filter-input" autocomplete="off" placeholder="Filtrele…"/>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Saat</th><th>Sembol</th><th>Fiyat</th><th>Mtm</th><th>15m</th><th>Hacim</th><th>Mod</th><th>Tip</th>
+        </tr></thead>
+        <tbody id="signalsBody"></tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="emptyState">Tarama başlıyor…</div>
+  </div>
+
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/js/radar.js"></script>{% endblock %}
